@@ -76,6 +76,34 @@ describe Wordmove::CLI do
     end
   end
 
+  context "options given to the deployer" do
+    let(:movefile) { movefile_path_for('multi_environments') }
+
+    # Active Support 7.1+ keeps Thor's Hash subclass (string keys) in deep_symbolize_keys.
+    # The deployer reads symbol keys, so --simulate would be ignored and a real sync would run.
+    %w[pull push].each do |command|
+      it "are a plain Hash with symbol keys on #{command}" do
+        received = nil
+        allow(Wordmove::Deployer::Base).to receive(:deployer_for) do |cli_options|
+          received = cli_options
+          deployer
+        end
+        allow(deployer).to receive("#{command}_themes")
+
+        silence_stream(STDOUT) do
+          described_class.start(
+            [command, '--themes', '--simulate', '-e', 'staging', '-c', movefile]
+          )
+        end
+
+        expect(received).to be_an_instance_of(Hash)
+        expect(received).to include(
+          themes: true, simulate: true, environment: 'staging', config: movefile
+        )
+      end
+    end
+  end
+
   context "--all" do
     let(:options) { { all: true, config: movefile_path_for('Movefile') } }
     let(:ordered_components) { %i[wordpress uploads themes plugins mu_plugins languages db] }
