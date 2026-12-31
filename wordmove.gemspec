@@ -35,7 +35,7 @@ Gem::Specification.new do |spec|
   spec.add_runtime_dependency "dotenv", "~> 2.7.5"
   spec.add_runtime_dependency "ed25519", '~> 1.2'
   spec.add_runtime_dependency "kwalify", "~> 0"
-  spec.add_runtime_dependency "photocopier", "= 1.5.0.pre.1"
+  spec.add_runtime_dependency "photocopier", "= 1.5.0.pre.2"
   spec.add_runtime_dependency "thor", "~> 1.3"
 
   spec.required_ruby_version = '>= 3.3', '< 3.5'

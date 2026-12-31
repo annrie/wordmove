@@ -14,6 +14,7 @@ WordmoveはWordPressのファイルとデータベースをローカル・リモ
 - Ruby **3.3 / 3.4**を対象に、Psychのキーワード引数へ対応しました。
 - YAMLのアンカー・エイリアスを維持し、任意のRubyオブジェクトの読み込みを引き続き拒否します。
 - ActiveSupportの前にLoggerを読み込み、Thor 1系へ更新しました。
+- 6.1系に修正版が無い脆弱性に対応するため、ActiveSupport 8.1を使用します。
 - スキーマはPsychで読み込み、Kwalifyの検証機能を維持します。古いKwalify YAMLパーサーへの手修正は不要です。
 - [Photocopierの互換性フォーク](https://github.com/annrie/photocopier)を固定して利用します。Net::SSH 7系によりOpenSSL 3へ対応し、新しいNet::Protocolにより`io-wait`の非推奨警告を回避します。
 - Ed25519形式のSSH鍵（パスフレーズ付きも含む）に必要な`ed25519`と`bcrypt_pbkdf`を依存関係に含めています。
@@ -25,7 +26,7 @@ Ruby 3.3または3.4、Git、Bundler 2.5以上5未満が必要です。
 `.ruby-version`は開発用に3.3.12を指定しています。rbenvで3.4を使う場合は`RBENV_VERSION=3.4.x`を設定してください（`x`はインストール済みの版）。
 
 ```sh
-git clone --branch v5.3.0.pre.2 https://github.com/annrie/wordmove.git
+git clone --branch v5.3.0.pre.3 https://github.com/annrie/wordmove.git
 cd wordmove
 bundle config set --local path vendor/bundle
 bundle install
@@ -49,7 +50,7 @@ SSH、rsync、MySQLクライアントなどは使用する同期方式に合わ�
 Local.appにも利用できますが、PHP・MySQLクライアントのPATHとMovefileの接続先・ポートを利用環境に合わせて設定してください。
 特定のホスティングサービス向けの接続設定を提供するものではありません。
 
-**プレビュー版です。** 自動テストは外部通信をモック化しています。MoveDock を使い、Local.app の2サイトで実環境の同期を確認済みです。すべての接続先・構成を検証したものではありません。
+**プレビュー版です。** 自動テストは外部通信をモック化しています。v5.3.0.pre.2 では MoveDock を使い、Local.app の2サイトで実環境の同期を確認しました。v5.3.0.pre.3 での実環境の同期は未検証です。
 同期前にファイルとDBをバックアップし、まず使い捨てのステージング環境でpush/pullを確認してください。
 MovefileのERBはRubyコードを実行するため、信頼できるMovefileだけを使用してください。
 
@@ -79,6 +80,7 @@ This is an **unofficial compatibility fork** of [welaika/wordmove](https://githu
 - Targets Ruby **3.3 / 3.4** and uses Psych's keyword arguments.
 - Preserves YAML anchors and aliases while continuing to reject arbitrary Ruby objects.
 - Loads Logger before ActiveSupport and upgrades to Thor 1.x.
+- Uses ActiveSupport 8.1, because 6.1 has no fix for known vulnerabilities.
 - Loads schemas through Psych while retaining Kwalify validation, without patching its legacy YAML parser.
 - Pins the [Photocopier compatibility fork](https://github.com/annrie/photocopier), using Net::SSH 7 for OpenSSL 3 and current Net::Protocol to avoid the `io-wait` deprecation warning.
 - Includes `ed25519` and `bcrypt_pbkdf` dependencies for Ed25519 SSH keys, including passphrase-protected keys.
@@ -90,7 +92,7 @@ Requires Ruby 3.3 or 3.4, Git, and Bundler >= 2.5 and < 5.
 The development `.ruby-version` selects 3.3.12. To use rbenv with Ruby 3.4, set `RBENV_VERSION=3.4.x`, replacing `x` with your installed patch version.
 
 ```sh
-git clone --branch v5.3.0.pre.2 https://github.com/annrie/wordmove.git
+git clone --branch v5.3.0.pre.3 https://github.com/annrie/wordmove.git
 cd wordmove
 bundle config set --local path vendor/bundle
 bundle install
@@ -113,7 +115,7 @@ BUNDLE_GEMFILE=/absolute/path/to/wordmove/Gemfile bundle exec wordmove doctor
 Install SSH, rsync, MySQL clients, and other tools required by your transport. The default SQL adapter needs WP-CLI; FTP needs lftp.
 For Local.app, configure the PHP/MySQL client PATH and Movefile host/port to match your environment. This fork does not provide hosting-specific connection settings.
 
-**This is a preview.** Automated tests mock external operations. Real-world synchronization has been verified on two Local.app sites using MoveDock. This does not cover every server or configuration.
+**This is a preview.** Automated tests mock external operations. Real-world synchronization was verified on two Local.app sites using MoveDock with v5.3.0.pre.2. It has not been verified with v5.3.0.pre.3.
 Back up files and databases, then verify push/pull against a disposable staging environment before using it for production.
 Movefile ERB executes Ruby code: only use trusted Movefiles.
 

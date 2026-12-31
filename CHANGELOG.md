@@ -1,3 +1,61 @@
+# v5.3.0.pre.3
+
+## 日本語
+
+Ruby 3.3 / 3.4 対応フォークの、脆弱性に対応したプレビューです。
+
+### 変更内容
+
+- Active Support を 6.1 から 8.1.4.1 以上に更新。6.1 系に修正版が無い脆弱性（High の [GHSA-8474-xrp6-wh69](https://github.com/advisories/GHSA-8474-xrp6-wh69) と Medium 3 件）に対応しました。
+- Active Support 8 と組み合わせても、`push` / `pull` の `--simulate` や `--config` などの指定が正しく伝わるように修正し、回帰テストを追加しました。v5.3.0.pre.2 以前は Active Support 6.1 を使うため、この問題は起きません。
+- Photocopier を `v1.5.0.pre.2` に更新。
+
+### 導入・更新
+
+[このバージョンの README](https://github.com/annrie/wordmove/blob/v5.3.0.pre.3/README.md#日本語) を参照してください。新規導入は `git clone --branch v5.3.0.pre.3 https://github.com/annrie/wordmove.git`、既存のクローンは次の手順で更新できます。作業中の変更がある場合は先に保存してください。
+
+```sh
+git fetch origin --tags
+git checkout v5.3.0.pre.3
+bundle install
+bundle exec wordmove --version
+# 5.3.0.pre.3
+```
+
+RubyGems には公開していません。GitHub から Bundler で導入する非公式フォークです。
+
+### 検証
+
+130 件の RSpec と RuboCop、Ruby 3.3 / 3.4 の CI を確認しています。**この版での実サイトとの同期は未検証です**（v5.3.0.pre.2 では Local.app の 2 サイトで確認済み）。最初の同期はバックアップを取り、`--simulate` で内容を確かめてから実行してください。
+
+## English
+
+A security preview of the Ruby 3.3 / 3.4 compatibility fork.
+
+### Changes
+
+- Update Active Support from 6.1 to 8.1.4.1 or later. This covers advisories with no fix in the 6.1 series: [GHSA-8474-xrp6-wh69](https://github.com/advisories/GHSA-8474-xrp6-wh69) (High) and three Medium ones.
+- Keep `push` / `pull` options such as `--simulate` and `--config` working with Active Support 8, with regression tests. v5.3.0.pre.2 and earlier use Active Support 6.1 and are not affected.
+- Update Photocopier to `v1.5.0.pre.2`.
+
+### Install or update
+
+See the [README for this version](https://github.com/annrie/wordmove/blob/v5.3.0.pre.3/README.md#english). For a new installation, use `git clone --branch v5.3.0.pre.3 https://github.com/annrie/wordmove.git`. To update an existing clone, save any local changes first, then run:
+
+```sh
+git fetch origin --tags
+git checkout v5.3.0.pre.3
+bundle install
+bundle exec wordmove --version
+# 5.3.0.pre.3
+```
+
+This unofficial fork is installed from GitHub through Bundler, not published to RubyGems.
+
+### Verification
+
+Verification covers 130 RSpec examples, RuboCop, and CI on Ruby 3.3 / 3.4. **Synchronization with real sites has not been verified with this version** (v5.3.0.pre.2 was verified on two Local.app sites). For the first sync, back up your data and check the result with `--simulate` before running it for real.
+
 # v5.3.0.pre.2
 
 ## 日本語

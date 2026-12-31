@@ -1,9 +1,9 @@
 GIT
   remote: https://github.com/annrie/photocopier.git
-  revision: 77c23052accbaa57e6d072306e2d284d330cd2c5
-  ref: 77c23052accbaa57e6d072306e2d284d330cd2c5
+  revision: 2c41e56babc9852a8620b1295522cc8674097ada
+  tag: v1.5.0.pre.2
   specs:
-    photocopier (1.5.0.pre.1)
+    photocopier (1.5.0.pre.2)
       activesupport (~> 8.1, >= 8.1.4.1)
       base64 (>= 0.2, < 1)
       bigdecimal (>= 3.1, < 5)
@@ -18,14 +18,14 @@ GIT
 PATH
   remote: .
   specs:
-    wordmove (5.3.0.pre.2)
+    wordmove (5.3.0.pre.3)
       activesupport (~> 8.1, >= 8.1.4.1)
       bcrypt_pbkdf (~> 1.0)
       colorize (~> 0.8.1)
       dotenv (~> 2.7.5)
       ed25519 (~> 1.2)
       kwalify (~> 0)
-      photocopier (= 1.5.0.pre.1)
+      photocopier (= 1.5.0.pre.2)
       thor (~> 1.3)
 
 GEM
@@ -183,7 +183,7 @@ CHECKSUMS
   net-ssh-gateway (2.0.0) sha256=1d9cb51de52e2d64982f4c136c30435e914c05a980814a91055c89e183397bd0
   parallel (2.2.0) sha256=e1059c5fd7b649558a0aec38a769f06a42942bdb40503d005a59c352fe011cd8
   parser (3.3.12.0) sha256=21a6d7f755d5a24dfbdc6e6b772e4e879a52e7631a88bc5a3a134606052c9828
-  photocopier (1.5.0.pre.1)
+  photocopier (1.5.0.pre.2)
   prism (1.9.0) sha256=7b530c6a9f92c24300014919c9dcbc055bf4cdf51ec30aed099b06cd6674ef85
   racc (1.8.1) sha256=4a7f6929691dbec8b5209a0b373bc2614882b55fc5d2e447a21aaa691303d62f
   rainbow (3.1.1) sha256=039491aa3a89f42efa1d6dec2fc4e62ede96eb6acd95e52f1ad581182b79bc6a
@@ -208,7 +208,7 @@ CHECKSUMS
   unicode-display_width (3.3.0) sha256=4b7aa66a4b11db50f6f7e98411215cd0dd10eaecb665d36eec5bcacb3fa0b613
   unicode-emoji (4.3.0) sha256=11c02fa73290378c066bb0562cd4c87d8e1b706fbbe0059ca12746a4244de8ce
   uri (1.1.4) sha256=06e7fcaad4d0798128e6e083cd41f73fcfcc2e287b69bbcdabd8a61b01dc5099
-  wordmove (5.3.0.pre.2)
+  wordmove (5.3.0.pre.3)
 
 BUNDLED WITH
   4.0.21
